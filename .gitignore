@@ -1,0 +1,8 @@
+# Dependencias de Node
+/node_modules
+
+# Archivos de construcción
+.env 
+
+# Carpeta de subidas de imágenes 
+/uploads
