@@ -27,7 +27,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors()); 
 app.use(express.json()); 
 
-// 🚨 CORRECCIÓN Y RUTA MÁS ROBUSTA PARA SERVIR ARCHIVOS ESTÁTICOS 🚨
+
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // --- Diagnóstico de Rutas de Búsqueda de Express ---
@@ -45,15 +45,15 @@ const MONGODB_URI = process.env.MONGODB_URI;
 
 mongoose.connect(MONGODB_URI)
   .then(() => {
-    console.log('✅ Conectado a MongoDB Atlas');
+    console.log('Conectado a MongoDB Atlas');
 
     // 4. Iniciar el servidor SOLO si la conexión a DB es exitosa
     app.listen(PORT, () => {
-      console.log(`🚀 Servidor Express corriendo en el puerto ${PORT}`);
+      console.log(` Servidor Express corriendo en el puerto ${PORT}`);
       console.log(`Ruta de prueba: http://localhost:${PORT}/`);
     });
   })
   .catch(err => {
-    console.error('❌ Error de conexión a la base de datos:', err);
+    console.error(' Error de conexión a la base de datos:', err);
   });
   
